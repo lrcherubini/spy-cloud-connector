@@ -1,4 +1,31 @@
-# 🔧 Correção do Problema de Timeout
+# 🔧 Correções Aplicadas ao Spy Cloud Connector
+
+## ✅ Correção 1: Headers não apareciam nos logs (RESOLVIDO)
+
+### Problema
+Os headers de request e response apareciam como linha vazia:
+```
+Headers:
+```
+
+### Causa
+Winston tratava o segundo parâmetro como metadata ao invés de mensagem:
+```javascript
+logger.info(`Headers:`, JSON.stringify(req.headers, null, 2));  // ❌
+```
+
+### Solução
+Concatenar o JSON na string:
+```javascript
+logger.info(`Headers:\n${JSON.stringify(req.headers, null, 2)}`);  // ✅
+```
+
+### Arquivos Alterados
+- [spy.js](spy.js) linhas 235 e 278
+
+---
+
+## ✅ Correção 2: Timeout de 5 segundos (RESOLVIDO)
 
 ## 🐛 Problema Identificado
 

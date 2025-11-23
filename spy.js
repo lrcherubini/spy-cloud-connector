@@ -232,7 +232,7 @@ const proxyOptions = {
             logger.info(`Método: ${req.method}`);
             logger.info(`URL: ${req.url}`);
             logger.info(`IP Origem: ${req.ip}`);
-            logger.info(`Headers:`, JSON.stringify(req.headers, null, 2));
+            logger.info(`Headers:\n${JSON.stringify(req.headers, null, 2)}`);
 
             // Log do body se foi capturado
             if (req._parsedBody) {
@@ -275,7 +275,7 @@ const proxyOptions = {
                 logger.info(`📤 RESPOSTA ENVIADA [ID: ${req.id}]`);
                 logger.info(`Status: ${proxyRes.statusCode}`);
                 logger.info(`Tempo: ${duration}ms`);
-                logger.info(`Headers:`, JSON.stringify(proxyRes.headers, null, 2));
+                logger.info(`Headers:\n${JSON.stringify(proxyRes.headers, null, 2)}`);
 
                 if (body.length > 0 && !isBinaryContent(proxyRes.headers)) {
                     const bodyStr = body.toString('utf-8');
