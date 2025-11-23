@@ -1,0 +1,245 @@
+###
+# SPY CLOUD CONNECTOR - Arquivo de Testes HTTP
+# Use a extensão "REST Client" do VS Code para executar estas requisições
+###
+
+### Variáveis
+@baseUrl = http://localhost:3011
+@targetUrl = http://matriz.wsys.inf.br:3008
+
+###
+# Health Check - Verifica se o proxy está rodando
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+# Teste 1: Requisição POST - Cliente Fornecedor (através do proxy)
+# Objetivo: Validar se está registrando logs e encaminhando para destino
+# Resultado esperado: 400 Bad Request (do backend)
+POST {{baseUrl}}/clientefornecedor
+Content-Type: application/json
+Accept: */*
+
+{
+  "clienteFornecedor": {
+    "cd_clifor": null,
+    "nm_clifor": null,
+    "tp_pessoa": null,
+    "cd_condfiscal_clifor": null,
+    "st_transportadora": null,
+    "st_fornecedor": null,
+    "st_registro": null,
+    "pessoafisica": {
+      "nr_cpf": null,
+      "email": null,
+      "nr_rg": null,
+      "orgaoesp": null,
+      "dt_nascimento": null,
+      "nm_conjuge": null,
+      "cpf_conjuge": null,
+      "rg_conjuge": null,
+      "dt_nascconjuge": null,
+      "orgaoespconj": null
+    },
+    "pessoajuridica": {
+      "dt_aberturafirma": null,
+      "nr_cnpj": null,
+      "nm_razaosocial": null,
+      "email": null,
+      "nm_contato": null,
+      "nm_fantasia": null
+    },
+    "enderecos": [
+      {
+        "cd_endereco": null,
+        "ds_endereco": null,
+        "cd_cidade": null,
+        "cd_pais": null,
+        "numero": null,
+        "bairro": null,
+        "cep": null,
+        "insc_estadual": null,
+        "indiedest": null,
+        "st_registro": null
+      }
+    ]
+  }
+}
+
+###
+# Teste 2: Requisição GET simples (através do proxy)
+GET {{baseUrl}}/clientefornecedor
+Accept: application/json
+
+###
+# Teste 3: Requisição PUT (através do proxy)
+PUT {{baseUrl}}/clientefornecedor/123
+Content-Type: application/json
+
+{
+  "clienteFornecedor": {
+    "cd_clifor": 123,
+    "nm_clifor": "Teste",
+    "st_registro": "A"
+  }
+}
+
+###
+# Teste 4: Requisição DELETE (através do proxy)
+DELETE {{baseUrl}}/clientefornecedor/123
+
+###
+# Teste 5: Requisição PATCH (através do proxy)
+PATCH {{baseUrl}}/clientefornecedor/123
+Content-Type: application/json
+
+{
+  "st_registro": "I"
+}
+
+###
+# ==============================================================
+# TESTES DIRETOS (SEM PROXY) - Para comparação
+# ==============================================================
+
+###
+# Teste Direto 1: POST direto ao backend (sem proxy)
+POST {{targetUrl}}/clientefornecedor
+Content-Type: application/json
+
+{
+  "clienteFornecedor": {
+    "cd_clifor": null,
+    "nm_clifor": null,
+    "tp_pessoa": null,
+    "cd_condfiscal_clifor": null,
+    "st_transportadora": null,
+    "st_fornecedor": null,
+    "st_registro": null,
+    "pessoafisica": {
+      "nr_cpf": null,
+      "email": null,
+      "nr_rg": null,
+      "orgaoesp": null,
+      "dt_nascimento": null,
+      "nm_conjuge": null,
+      "cpf_conjuge": null,
+      "rg_conjuge": null,
+      "dt_nascconjuge": null,
+      "orgaoespconj": null
+    },
+    "pessoajuridica": {
+      "dt_aberturafirma": null,
+      "nr_cnpj": null,
+      "nm_razaosocial": null,
+      "email": null,
+      "nm_contato": null,
+      "nm_fantasia": null
+    },
+    "enderecos": [
+      {
+        "cd_endereco": null,
+        "ds_endereco": null,
+        "cd_cidade": null,
+        "cd_pais": null,
+        "numero": null,
+        "bairro": null,
+        "cep": null,
+        "insc_estadual": null,
+        "indiedest": null,
+        "st_registro": null
+      }
+    ]
+  }
+}
+
+###
+# Teste Direto 2: GET direto ao backend (sem proxy)
+GET {{targetUrl}}/clientefornecedor
+Accept: application/json
+
+###
+# ==============================================================
+# TESTES DE DIFERENTES TIPOS DE CONTEÚDO
+# ==============================================================
+
+###
+# Teste 6: Form URL Encoded
+POST {{baseUrl}}/test-form
+Content-Type: application/x-www-form-urlencoded
+
+nome=Teste&email=teste@example.com&idade=30
+
+###
+# Teste 7: Multipart Form Data (simulado)
+POST {{baseUrl}}/test-multipart
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="field1"
+
+value1
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="field2"
+
+value2
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+# Teste 8: Requisição com Headers Customizados
+POST {{baseUrl}}/clientefornecedor
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+X-Custom-Header: TestValue
+X-Request-ID: test-123-abc
+
+{
+  "test": "data"
+}
+
+###
+# Teste 9: Requisição com Query Parameters
+GET {{baseUrl}}/clientefornecedor?page=1&limit=10&sort=nm_clifor&order=asc
+Accept: application/json
+
+###
+# Teste 10: Requisição com Body Grande (stress test)
+POST {{baseUrl}}/clientefornecedor/bulk
+Content-Type: application/json
+
+{
+  "clientes": [
+    { "id": 1, "nome": "Cliente 1", "email": "cliente1@example.com" },
+    { "id": 2, "nome": "Cliente 2", "email": "cliente2@example.com" },
+    { "id": 3, "nome": "Cliente 3", "email": "cliente3@example.com" },
+    { "id": 4, "nome": "Cliente 4", "email": "cliente4@example.com" },
+    { "id": 5, "nome": "Cliente 5", "email": "cliente5@example.com" }
+  ]
+}
+
+###
+# ==============================================================
+# NOTAS DE USO
+# ==============================================================
+#
+# 1. Instale a extensão "REST Client" no VS Code:
+#    https://marketplace.visualstudio.com/items?itemName=humao.rest-client
+#
+# 2. Clique em "Send Request" acima de cada requisição para executá-la
+#
+# 3. Para usar este arquivo:
+#    - Certifique-se de que o spy proxy está rodando (npm start)
+#    - Verifique os logs no console do proxy
+#    - Compare respostas entre proxy e acesso direto
+#
+# 4. Para testar via curl (alternativa):
+#    curl http://localhost:3009/clientefornecedor \
+#      --request POST \
+#      --header 'Content-Type: application/json' \
+#      --data '{...}'
+#
+# 5. Verifique os logs:
+#    - Console: veja a saída do npm start
+#    - Arquivo: tail -f logs/spy-proxy-$(date +%Y-%m-%d).log
+#
+###
